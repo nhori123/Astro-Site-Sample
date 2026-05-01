@@ -1,0 +1,5 @@
+RESEND_API_KEY="your_api_key"
+MAIL_TO="fuga@example.com"
+MAIL_FROM="hoge@example.com"
+TURNSTILE_SITEKEY="your_turnstile_sitekey"
+TURNSTILE_SECRET="your_turnstile_secret"

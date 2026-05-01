@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import TurnstileWidget from '../components/TurnstileWidget.astro'
+---
+
+<BaseLayout title="Hello Pico">
+  <article>
+    <h2>GEO情報</h2>
+    <p>
+      ここはGEO情報を確認するためのページです。<br>
+      GEO情報を確認する場合は、ボタンを押してください。
+    </p>
+
+    <TurnstileWidget />
+    
+    <p>
+      <button id="geo-btn" type="button">GEO情報を表示</button>
+    </p>
+
+    <article>
+      <table>
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>値</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>IP</td>
+            <td id="geo-ip">－</td>
+          </tr>
+          <tr>
+            <td>Country</td>
+            <td id="geo-country">－</td>
+          </tr>
+          <tr>
+            <td>Location</td>
+            <td id="geo-location">－</td>
+          </tr>
+          <tr>
+            <td>ISP</td>
+            <td id="geo-isp">－</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </article>
+
+  <script>
+    import '../scripts/geo.ts';
+  </script>
+
+</BaseLayout>

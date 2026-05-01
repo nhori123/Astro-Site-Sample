@@ -1,0 +1,13 @@
+/* ヘッダーとフッターのスタイルを上書き */
+header, footer {
+  padding: 0rem 1rem;
+}
+.header-title {
+  text-align: center;
+  margin: 0;
+}
+.footer-copyright {
+  text-align: right;
+  margin: 0;
+  font-size: 0.625rem;
+}

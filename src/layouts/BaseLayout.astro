@@ -1,0 +1,40 @@
+---
+export interface Props {
+  title?: string
+}
+const { title = 'Hello Sample Site' } = Astro.props as Props;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.jade.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.colors.min.css" />
+    <link rel="stylesheet" href="/css/custom.css" />
+    <title>{title}</title>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  </head>
+  <body>
+    <header class="pico-background-jade-800">
+      <nav>
+        <ul>
+          <li><a href="/"><h1 class="pico-color-jade-50 header-title"><strong>Sample Site</strong></h1></a></li>
+        </ul>
+        <ul>
+          <li><a href="/geo" class="pico-color-jade-50">GEO情報</a></li>
+          <li><a href="/contact" class="pico-color-jade-50">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main class="container">
+      <slot />
+    </main>
+    <footer class="pico-background-orange-50">
+      <p class="pico-color-jade-800 footer-copyright">Copyright &copy; {year} Sample Site. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

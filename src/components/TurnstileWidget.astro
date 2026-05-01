@@ -1,0 +1,57 @@
+---
+/**
+ * TurnstileWidget.astro
+ *
+ * Cloudflare Turnstile のウィジェットコンポーネントです。
+ * フォームを持つページでスパム対策として使用します。
+ *
+ * 使い方:
+ *   1. このコンポーネントを <form> 内に配置します。
+ *   2. フォームの onsubmit 属性に `return ensureTurnstile()` を指定します。
+ *      例: <form method="post" action="/api/contact" onsubmit="return ensureTurnstile()">
+ *   3. サーバー側（APIエンドポイント）で TURNSTILE_SECRET を使ってトークンを検証します。
+ *
+ * 環境変数（.dev.vars またはCloudflareダッシュボードで設定）:
+ *   TURNSTILE_SITEKEY  ... Cloudflare Turnstile のサイトキー（フロントエンド用・公開可）
+ *   TURNSTILE_SECRET   ... Cloudflare Turnstile のシークレットキー（サーバー側検証用・非公開）
+ *
+ * Turnstile のキーは Cloudflare ダッシュボード → Turnstile から発行できます。
+ * https://dash.cloudflare.com/
+ */
+import { getSecret } from 'astro:env/server';
+const SITEKEY = getSecret('TURNSTILE_SITEKEY') ?? '';
+---
+
+<div style="margin:1rem 0">
+  <!-- Turnstile ウィジェットの表示エリア。data-sitekey にサイトキーをセットします。 -->
+  <div class="cf-turnstile" data-sitekey={SITEKEY} data-callback="onTurnstileToken"></div>
+  <!-- 検証トークンをフォームと一緒にサーバーへ送るための隠しフィールドです。 -->
+  <input type="hidden" name="cf-turnstile-response" id="cf-turnstile-response" />
+</div>
+
+<script is:inline>
+  /**
+   * Turnstile の検証が完了したときに呼ばれるコールバック関数です。
+   * 取得したトークンを隠しフィールドにセットします。
+   * この関数名は data-callback="onTurnstileToken" と対応しています。
+   */
+  function onTurnstileToken(token){
+    const el = document.getElementById('cf-turnstile-response');
+    if (el instanceof HTMLInputElement) el.value = token;
+  }
+
+  /**
+   * フォーム送信前に Turnstile の検証が完了しているかチェックする関数です。
+   * <form onsubmit="return ensureTurnstile()"> の形で呼び出します。
+   * トークンが未取得の場合はアラートを表示してフォーム送信をキャンセルします。
+   */
+  function ensureTurnstile(){
+    const el = document.getElementById('cf-turnstile-response');
+    const v = el instanceof HTMLInputElement ? el.value : '';
+    if(!v){
+      alert('検証を完了してください。');
+      return false;
+    }
+    return true;
+  }
+</script>
